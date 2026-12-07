@@ -11,7 +11,7 @@
      丸ラベルと色ベタ見出しバーの2種／星形バッジ／季節のフジちゃん／画面下に2ボタン固定。書体はスマホ標準 */
   :root{
     color-scheme:light;
-    --ground:#0F2448; --ground-d:#0A1830; --band2:#123A66; --band2-d:#0B2A4D;
+    --ground:#0C2349; --ground-d:#0A1830; --band2:#123A66; --band2-d:#0B2A4D;
     --dot:rgba(120,190,210,.16);
     --teal:#4ED6E6; --teal-d:#2A9BAA; --teal-ink:#0A1830; --teal-text:#178E9E;
     --gold:#F2C15A; --gold-d:#B8892C;
@@ -24,6 +24,7 @@
   h1,h2,h3,p,li{word-break:auto-phrase}
   .page{max-width:430px;margin:0 auto;background:var(--ground);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow:hidden}
   .band{position:relative;background-color:var(--ground);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:18px 18px;padding:2px 0 34px}
+  .band.first{background-image:none}
   .band.b2{--ground:var(--band2);--ground-d:var(--band2-d)}
   .snow{position:absolute;color:#fff;opacity:.55;pointer-events:none}
   .snow svg{width:100%;height:100%}
@@ -44,6 +45,14 @@
   .period b{font-weight:900;font-size:clamp(20px,6vw,24px);letter-spacing:.02em;white-space:nowrap}
   .period b i{font-style:normal;font-size:.55em;vertical-align:.25em;margin:0 1px}
   .period b span{color:var(--teal);margin:0 4px;font-size:.7em}
+  /* FVの背景イラスト：中央の白枠に石川さんを置く */
+  .scene{position:relative;margin:14px -16px 0;aspect-ratio:1024/1156}
+  .scene .bg{position:absolute;inset:0;width:100%;height:100%}
+  .box{position:absolute;left:13.8%;top:5.3%;width:72.5%;height:57.4%}
+  .box .ishi{left:60%;bottom:9%;top:auto;height:80%;width:auto;aspect-ratio:170/226;border-radius:999px 999px 14px 14px;border:4px solid var(--ground);box-shadow:none}
+  .box .name{left:60%;bottom:3%}
+  .box .say{left:4%;top:9%;width:36%;border:2px solid var(--ink);box-shadow:none;font-size:clamp(11px,3.1vw,12px)}
+  .box .fuji{right:-6%;bottom:2%;width:27%}
   .stage{position:relative;margin:12px auto 0;width:min(100%,330px);height:236px}
   .ishi{position:absolute;left:57%;bottom:0;transform:translateX(-50%);width:170px;height:226px;border-radius:85px 85px 18px 18px;overflow:hidden;border:5px solid #fff;background:#d9dde0;box-shadow:0 6px 0 var(--ground-d)}
   .ishi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
@@ -51,7 +60,7 @@
   .say{position:absolute;left:-4px;top:14px;width:100px;background:#fff;color:var(--ink);border-radius:16px;padding:8px 10px;font-size:12px;font-weight:800;line-height:1.5;text-align:left;box-shadow:0 4px 0 var(--ground-d)}
   .say::after{content:"";position:absolute;right:-9px;top:30px;border:9px solid transparent;border-left-color:#fff;border-right:0}
   .fuji{position:absolute;right:-16px;bottom:2px;width:88px}
-  .time{margin:26px 16px 0;background:#fff;border-radius:14px;display:grid;grid-template-columns:auto 1fr;align-items:center;overflow:hidden;box-shadow:0 4px 0 var(--ground-d)}
+  .time{margin:6px 16px 0;background:#fff;border-radius:14px;display:grid;grid-template-columns:auto 1fr;align-items:center;overflow:hidden;box-shadow:0 4px 0 var(--ground-d)}
   .time b{background:var(--teal);color:var(--teal-ink);font-size:13px;font-weight:800;padding:12px;line-height:1.3;text-align:center}
   .time > span{padding:6px 14px;font-weight:900;font-size:20px;line-height:1.3}
   .time small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
@@ -149,23 +158,20 @@
 <body>
 <div class="page">
 
-  <div class="band">
+  <div class="band first">
     <header class="hero">
-      <!-- FV背景イラスト（assets/fv-bg.webp を置くと表示。文字なしの背景だけ） -->
-      <img class="fv-bg" src="assets/fv-bg.webp" alt="" onerror="this.remove()">
-      <span class="snow" style="left:14px;top:96px;width:22px;height:22px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
-      <span class="snow" style="right:20px;top:120px;width:16px;height:16px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
-      <span class="snow" style="left:36px;top:300px;width:14px;height:14px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
-
       <div class="logo"><img src="assets/logo-crop.svg" width="1040" height="495" alt="FUJI Wellness Channel"></div>
       <p class="kicker"><span id="monthLabel"></span></p>
       <h1 class="theme"><span id="themeA"></span><em id="themeB"></em></h1>
       <div class="period"><small>放送期間</small><b id="period"></b></div>
-      <div class="stage">
-        <div class="say" id="say"></div>
-        <div class="ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
-        <span class="name">パーソナリティ 石川さん</span>
-        <img class="fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
+      <div class="scene">
+        <img class="bg" src="assets/fv-scene.jpg" width="1024" height="1156" alt="">
+        <div class="box">
+          <div class="say" id="say"></div>
+          <div class="ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
+          <span class="name">パーソナリティ 石川さん</span>
+          <img class="fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
+        </div>
       </div>
     </header>
 
