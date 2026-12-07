@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ファーストビュー比較</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E9ECE8;color:#1F2A22;font:500 14px/1.6 "Hiragino Sans",sans-serif;padding:24px 16px 40px}
+  h1{font-size:18px;text-align:center}
+  p.lead{text-align:center;font-size:12px;color:#66706A;margin-top:4px}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:20px}
+  figure{display:grid;gap:8px;justify-items:center}
+  figcaption{font-weight:700}
+  figcaption span{display:block;font-weight:500;font-size:12px;color:#66706A;text-align:center}
+  iframe{width:390px;max-width:calc(100vw - 32px);height:780px;border:0;border-radius:28px;background:#fff;box-shadow:0 0 0 8px #1F2A22,0 18px 40px -20px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+  <h1>番組告知LP ファーストビュー比較</h1>
+  <p class="lead">スマホで最初に見える1画面のイメージです（時刻・文章は仮）</p>
+  <div class="grid">
+    <figure><iframe src="fv-a.html" title="A案"></iframe><figcaption>A案：番組の進行表風<span>店内「放送」番組らしさ</span></figcaption></figure>
+    <figure><iframe src="fv-b.html" title="B案"></iframe><figcaption>B案：店頭POP風<span>ドラッグストアらしさ・フジちゃん案内</span></figcaption></figure>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B案 店頭POP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* B案：ドラッグストアの店頭POP。白地に太枠のPOPカード、吹き出し、値札風の帯。フジちゃんが案内役。色はロゴの緑・オレンジ */
+  :root{--green:#22AC38;--orange:#FF8C00;--ink:#1F2A22;--soft:#66706A;--cream:#FFF8EC;color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{background:#fff;color:var(--ink);font:500 15px/1.7 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  .top{padding:14px 16px 4px;text-align:center}
+  .top img{height:64px;width:auto;margin:0 auto}
+  .tagline{text-align:center;font-size:12px;font-weight:700;color:var(--soft)}
+  main{padding:8px 16px 24px;position:relative}
+  .pop{position:relative;margin-top:14px;background:#fff;border:4px solid var(--orange);border-radius:14px;padding:26px 16px 18px;transform:rotate(-1.5deg)}
+  .ribbon{position:absolute;left:-4px;top:-16px;background:var(--orange);color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14px;padding:3px 14px 4px;border-radius:6px 6px 6px 0}
+  .sticker{position:absolute;right:-8px;top:-22px;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13px;line-height:1.15;transform:rotate(8deg);box-shadow:0 0 0 3px #fff}
+  .sticker b{display:block;font-size:22px}
+  h1{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(26px,7.6vw,32px);line-height:1.3;word-break:auto-phrase}
+  h1 em{font-style:normal;color:var(--green)}
+  .pop p{margin-top:8px;font-size:13px;color:var(--soft)}
+  .talk{position:relative;min-height:190px;margin-top:22px;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:start}
+  .photo{background:#fff;padding:5px 5px 18px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transform:rotate(2deg);position:relative}
+  .photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%}
+  .photo span{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:11px;font-weight:700}
+  .bubble{position:relative;background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.65;font-weight:700}
+  .bubble::before{content:"";position:absolute;left:-11px;top:22px;border:9px solid transparent;border-right-color:var(--ink);border-left:0}
+  .bubble::after{content:"";position:absolute;left:-7px;top:24px;border:7px solid transparent;border-right-color:var(--cream);border-left:0}
+  .bubble small{display:block;font-size:11px;color:var(--green);margin-bottom:2px}
+  .price{margin-top:20px;display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px var(--green)}
+  .price b{background:var(--green);color:#fff;font-size:12px;padding:8px 10px;display:grid;place-items:center;white-space:nowrap}
+  .price span{padding:7px 12px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:17px;white-space:nowrap}
+  .fuji{position:absolute;right:4px;bottom:0;width:78px}
+  .fuji-say{position:absolute;right:80px;bottom:40px;background:#fff;border:2px solid var(--green);border-radius:12px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green);white-space:nowrap}
+  .note{margin-top:14px;font-size:11px;color:var(--soft)}
+</style>
+</head>
+<body>
+  <header class="top"><img src="assets/logo-crop.svg" alt="FUJI Wellness Channel"></header>
+  <p class="tagline">セイムスの店内で、毎日放送中！</p>
+  <main>
+    <div class="pop">
+      <span class="ribbon">今月のテーマ</span>
+      <span class="sticker"><span><b>12</b>月号</span></span>
+      <h1>食べ過ぎる時期の、<em>からだのリセット術</em></h1>
+      <p>白湯、乳酸菌、ひと駅歩く。今日からできる小さなコツを紹介します。</p>
+    </div>
+
+    <div class="talk">
+      <div class="photo"><img src="assets/ishikawa.jpg" alt="パーソナリティの石川さん"><span>石川さん</span></div>
+      <div class="bubble"><small>パーソナリティより</small>年末年始って、つい食べ過ぎますよね。今月は、がんばらずにリセットするコツをお話しします！</div>
+      <span class="fuji-say">店内で聴いてね！</span>
+      <img class="fuji" src="assets/fujichan-3.png" alt="">
+    </div>
+
+    <div class="price"><b>放送時間</b><span>毎日 10:00〜19:00</span></div>
+    <p class="note">※時刻・内容はイメージです</p>
+
+  </main>
+</body>
+</html>
