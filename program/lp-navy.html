@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>FUJI Wellness Channel</title>
+<style>
+  /* セイムスのアプリ内キャンペーンLPの作りに合わせた番組LP（紺ベース）。
+     自前ヘッダーなし／FVは背景イラスト＋文字の題字／期間バッジ／帯ごとに地の色を切替／
+     丸ラベルと色ベタ見出しバーの2種／星形バッジ／季節のフジちゃん／画面下に2ボタン固定。書体はスマホ標準 */
+  :root{
+    color-scheme:light;
+    --ground:#0F2448; --ground-d:#0A1830; --band2:#123A66; --band2-d:#0B2A4D;
+    --dot:rgba(120,190,210,.16);
+    --teal:#4ED6E6; --teal-d:#2A9BAA; --teal-ink:#0A1830; --teal-text:#178E9E;
+    --gold:#F2C15A; --gold-d:#B8892C;
+    --panel:#FBF8F1; --soft:#EEF4F7; --line:#DCE3EA; --ink:#13284A; --muted:#5B6B82;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{background:var(--ground-d)}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,h3,p,li{word-break:auto-phrase}
+  .page{max-width:430px;margin:0 auto;background:var(--ground);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow:hidden}
+  .band{position:relative;background-color:var(--ground);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:18px 18px;padding:2px 0 34px}
+  .band.b2{--ground:var(--band2);--ground-d:var(--band2-d)}
+  .snow{position:absolute;color:#fff;opacity:.55;pointer-events:none}
+  .snow svg{width:100%;height:100%}
+
+  /* ---- FV ---- */
+  .hero{position:relative;padding:14px 16px 0;text-align:center;color:#fff}
+  .fv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .hero > *:not(.fv-bg):not(.snow){position:relative}
+  .logo{display:inline-block;background:#fff;border-radius:16px;padding:6px 14px 4px;box-shadow:0 4px 0 var(--ground-d)}
+  .logo img{height:54px;width:auto}
+  .kicker{margin-top:12px;font-weight:800;font-size:14px}
+  .kicker span{display:inline-block;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:2px 14px;box-shadow:0 3px 0 var(--teal-d)}
+  .theme{margin-top:8px;font-weight:900;font-size:clamp(34px,10.4vw,44px);line-height:1.18;color:#fff;
+    text-shadow:0 3px 0 var(--ground-d),3px 0 0 var(--ground-d),-3px 0 0 var(--ground-d),0 -3px 0 var(--ground-d),3px 3px 0 var(--ground-d),-3px 3px 0 var(--ground-d),0 7px 0 rgba(0,0,0,.25)}
+  .theme em{font-style:normal;color:var(--gold);display:block;font-size:.82em}
+  .period{margin-top:10px;display:grid;justify-items:center;gap:2px}
+  .period small{font-size:11px;font-weight:800;background:#fff;color:var(--ground);border-radius:999px;padding:0 12px}
+  .period b{font-weight:900;font-size:clamp(20px,6vw,24px);letter-spacing:.02em;white-space:nowrap}
+  .period b i{font-style:normal;font-size:.55em;vertical-align:.25em;margin:0 1px}
+  .period b span{color:var(--teal);margin:0 4px;font-size:.7em}
+  .stage{position:relative;margin:12px auto 0;width:min(100%,330px);height:236px}
+  .ishi{position:absolute;left:57%;bottom:0;transform:translateX(-50%);width:170px;height:226px;border-radius:85px 85px 18px 18px;overflow:hidden;border:5px solid #fff;background:#d9dde0;box-shadow:0 6px 0 var(--ground-d)}
+  .ishi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .name{position:absolute;left:57%;bottom:-12px;transform:translateX(-50%);background:var(--teal-d);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 14px;white-space:nowrap}
+  .say{position:absolute;left:-4px;top:14px;width:100px;background:#fff;color:var(--ink);border-radius:16px;padding:8px 10px;font-size:12px;font-weight:800;line-height:1.5;text-align:left;box-shadow:0 4px 0 var(--ground-d)}
+  .say::after{content:"";position:absolute;right:-9px;top:30px;border:9px solid transparent;border-left-color:#fff;border-right:0}
+  .fuji{position:absolute;right:-16px;bottom:2px;width:88px}
+  .time{margin:26px 16px 0;background:#fff;border-radius:14px;display:grid;grid-template-columns:auto 1fr;align-items:center;overflow:hidden;box-shadow:0 4px 0 var(--ground-d)}
+  .time b{background:var(--teal);color:var(--teal-ink);font-size:13px;font-weight:800;padding:12px;line-height:1.3;text-align:center}
+  .time > span{padding:6px 14px;font-weight:900;font-size:20px;line-height:1.3}
+  .time small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+
+  /* ---- 白パネル ---- */
+  .panel{position:relative;margin:34px 12px 0;background:var(--panel);border-radius:6px;padding:32px 16px 22px}
+  .panel::before,.panel::after{content:"";position:absolute;left:0;right:0;height:8px;background-repeat:repeat-x;background-size:16px 8px}
+  .panel::before{top:-1px;background-image:radial-gradient(circle at 8px 0,var(--ground) 6px,transparent 6.5px)}
+  .panel::after{bottom:-1px;background-image:radial-gradient(circle at 8px 8px,var(--ground) 6px,transparent 6.5px)}
+  .label{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:var(--ground);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:4px 20px;white-space:nowrap;box-shadow:0 0 0 3px var(--panel)}
+  /* 色ベタ見出しバー型 */
+  .panel.boxed{padding:0 0 20px;border-radius:10px;overflow:hidden;margin-top:26px}
+  .panel.boxed::before,.panel.boxed::after{display:none}
+  .bar{display:block;background:var(--teal);color:var(--teal-ink);text-align:center;font-weight:900;font-size:18px;padding:9px 12px}
+  .panel.boxed .in{padding:18px 16px 0}
+  .panel p.txt{font-size:15px;line-height:1.85}
+  strong.hl{background:linear-gradient(transparent 60%,var(--gold) 60%);font-weight:800}
+  .facts{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .facts div{background:var(--soft);border-radius:12px;padding:10px 4px;text-align:center}
+  .facts b{display:block;font-weight:900;font-size:17px;color:var(--teal-text);line-height:1.3}
+  .facts small{font-size:11px;color:var(--muted);font-weight:700}
+
+  /* 星形バッジ */
+  .burst{position:absolute;width:74px;height:74px;display:grid;place-items:center;text-align:center;background:var(--gold);color:var(--ground-d);font-weight:900;font-size:12px;line-height:1.15;
+    clip-path:polygon(50% 0,61% 13%,77% 7%,79% 24%,95% 27%,88% 42%,100% 54%,86% 63%,90% 80%,73% 81%,65% 96%,50% 87%,35% 96%,27% 81%,10% 80%,14% 63%,0 54%,12% 42%,5% 27%,21% 24%,23% 7%,39% 13%);transform:rotate(-10deg)}
+
+  /* 今月のトーク */
+  .talk-title{text-align:center;font-weight:900;font-size:clamp(22px,6.4vw,26px);line-height:1.35}
+  .host{margin-top:16px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}
+  .host img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--soft)}
+  .bubble{position:relative;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.7}
+  .bubble::before{content:"";position:absolute;left:-8px;top:20px;border:8px solid transparent;border-right-color:var(--soft);border-left:0}
+  .bubble small{display:block;font-size:11px;font-weight:800;color:var(--teal-text)}
+  .tips-wrap{position:relative;margin-top:22px;border:2px solid var(--teal);border-radius:12px;padding:20px 14px 12px}
+  .tips-wrap .burst{right:-10px;top:-30px}
+  .tips{list-style:none;display:grid;gap:10px}
+  .tips li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:15px;font-weight:700;line-height:1.55}
+  .tips li:last-child{border-bottom:0;padding-bottom:0}
+  .tips li span{background:var(--ground);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap;margin-top:2px}
+
+  /* 紹介商品（大きめ1列） */
+  .products{display:grid;gap:12px}
+  .prod{position:relative;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px}
+  .prod .ph{aspect-ratio:1/1;background:var(--soft);border-radius:8px;display:grid;place-items:center;color:var(--teal-text)}
+  .prod .ph svg{width:52%;height:auto}
+  .prod b{display:block;font-size:16px;font-weight:900;line-height:1.4}
+  .prod small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .prod a{margin-top:8px;display:inline-block;background:var(--ground);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 14px;text-decoration:none}
+  .prod .tag{position:absolute;left:-6px;top:-8px;background:var(--gold);color:var(--ground-d);font-size:11px;font-weight:900;border-radius:4px;padding:1px 8px;transform:rotate(-4deg)}
+  .pnote{margin-top:10px;font-size:11px;color:var(--muted)}
+
+  /* 楽曲 */
+  .music{position:relative}
+  .music .duo{width:150px;margin:-6px auto 4px}
+  .songperiod{text-align:center;font-size:12px;font-weight:800;color:var(--teal-text);margin-bottom:6px}
+  .songs{list-style:none;display:grid}
+  .songs li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .songs li:last-child{border-bottom:0}
+  .songs i{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--teal-text)}
+  .songs i svg{width:18px;height:18px}
+  .songs b{display:block;font-size:14px;line-height:1.4}
+  .songs small{display:block;font-size:12px;color:var(--muted)}
+
+  /* コーナー */
+  .corner-art{border-radius:10px;overflow:hidden;background:var(--soft)}
+  .corner h3{margin-top:12px;font-weight:900;font-size:21px;text-align:center}
+  .corner .topic{text-align:center;font-size:13px;font-weight:800;color:var(--teal-text)}
+  .corner p.txt{margin-top:6px;font-size:14px}
+  .btn{display:block;margin-top:14px;text-align:center;background:var(--gold);color:var(--ground-d);font-weight:900;font-size:16px;border-radius:999px;padding:12px;text-decoration:none;box-shadow:0 4px 0 var(--gold-d)}
+
+  /* 次回予告 */
+  .next{margin:30px 12px 0;border:2px dashed rgba(255,255,255,.55);border-radius:14px;padding:14px 16px;color:#fff;display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center}
+  .next small{font-size:12px;font-weight:800;color:var(--gold)}
+  .next h3{font-weight:900;font-size:18px;line-height:1.4}
+  .next p{font-size:12px;opacity:.85;margin-top:2px}
+
+  footer{margin-top:30px;text-align:center;color:#fff;font-size:11px;line-height:1.8;padding:0 16px}
+  footer .seims{display:inline-block;background:#fff;border-radius:10px;padding:6px 12px;margin-bottom:8px}
+  footer .seims img{height:30px;width:auto}
+  footer p{opacity:.8}
+
+  /* 画面下の2ボタン */
+  .cta{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.28) 45%)}
+  .cta div{max-width:406px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+  .cta a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:900;font-size:15px;border-radius:999px;padding:11px 10px;line-height:1.3;white-space:nowrap}
+  .cta a.post{background:var(--gold);color:var(--ground-d);box-shadow:0 4px 0 var(--gold-d)}
+  .cta a.goods{background:var(--teal);color:var(--teal-ink);box-shadow:0 4px 0 var(--teal-d)}
+  .cta a svg{width:20px;height:20px;flex:none}
+  .cta a:active{transform:translateY(3px);box-shadow:none}
+  .btn:focus-visible,.cta a:focus-visible,.prod a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  html{scroll-behavior:smooth;scroll-padding-top:12px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="band">
+    <header class="hero">
+      <!-- FV背景イラスト（assets/fv-bg.webp を置くと表示。文字なしの背景だけ） -->
+      <img class="fv-bg" src="assets/fv-bg.webp" alt="" onerror="this.remove()">
+      <span class="snow" style="left:14px;top:96px;width:22px;height:22px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
+      <span class="snow" style="right:20px;top:120px;width:16px;height:16px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
+      <span class="snow" style="left:36px;top:300px;width:14px;height:14px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></span>
+
+      <div class="logo"><img src="assets/logo-crop.svg" width="1040" height="495" alt="FUJI Wellness Channel"></div>
+      <p class="kicker"><span id="monthLabel"></span></p>
+      <h1 class="theme"><span id="themeA"></span><em id="themeB"></em></h1>
+      <div class="period"><small>放送期間</small><b id="period"></b></div>
+      <div class="stage">
+        <div class="say" id="say"></div>
+        <div class="ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
+        <span class="name">パーソナリティ 石川さん</span>
+        <img class="fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
+      </div>
+    </header>
+
+    <div class="time"><b>セイムス<br>店内で</b><span><small>毎日放送中</small><span id="hours"></span></span></div>
+
+    <section class="panel">
+      <span class="label">番組紹介</span>
+      <p class="txt">セイムスの店内で流れているラジオ番組です。毎月ひとつのテーマで、<strong class="hl">からだをいたわるコツ</strong>や<strong class="hl">おすすめの商品</strong>をお届けします。</p>
+      <div class="facts">
+        <div><b>毎月</b><small>テーマが変わる</small></div>
+        <div><b>商品</b><small>店頭で買える</small></div>
+        <div><b>投稿</b><small>番組で紹介</small></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="band b2">
+    <section class="panel boxed">
+      <span class="bar">今月のトーク</span>
+      <div class="in">
+        <h2 class="talk-title" id="talkTitle"></h2>
+        <div class="host">
+          <img src="assets/ishikawa.jpg" width="452" height="678" alt="">
+          <div class="bubble"><small>石川さんより</small><span id="comment"></span></div>
+        </div>
+        <div class="tips-wrap">
+          <span class="burst">今月の<br>注目</span>
+          <ul class="tips" id="tips"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel boxed" id="products-sec">
+      <span class="bar">番組で紹介した商品</span>
+      <div class="in">
+        <div class="products" id="products"></div>
+        <p class="pnote">※商品は一例です。取り扱いは店舗により異なります。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="band">
+    <section class="panel music">
+      <span class="label">放送中の楽曲</span>
+      <img class="duo" src="assets/fujichan-19.png" width="1528" height="1112" alt="">
+      <p class="songperiod" id="songPeriod"></p>
+      <ul class="songs" id="songs"></ul>
+    </section>
+
+    <section class="panel corner">
+      <span class="label">実施中のコーナー</span>
+      <div class="corner-art"><img src="assets/corner.webp" width="2000" height="667" alt="体重計に乗って驚いている人のイラスト"></div>
+      <h3>みんなの裏技シェア！</h3>
+      <p class="topic">お題：食べ過ぎる時期の速攻リセット術</p>
+      <p class="txt">あなたの工夫をアンケートで教えてください。届いたアイデアはFUJI Wellness Channel内で紹介します。</p>
+      <a class="btn" href="../lifehack/?src=lp">アンケートに回答する</a>
+    </section>
+
+    <div class="next">
+      <div><small id="nextDate"></small><h3 id="nextTheme"></h3><p id="nextText"></p></div>
+      <img src="assets/fujichan-18.png" width="834" height="834" alt="">
+    </div>
+
+    <footer>
+      <span class="seims"><img src="assets/seims-logo-crop.png" width="480" height="175" alt="SEIMS"></span>
+      <p>FUJI Wellness Channel｜放送店舗：セイムス各店（一部店舗を除く）</p>
+      <p>※時刻・文章・商品・楽曲はイメージです</p>
+    </footer>
+  </div>
+</div>
+
+<nav class="cta" aria-label="おすすめの操作">
+  <div>
+    <a class="post" href="../lifehack/?src=lp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>裏技を投稿する</a>
+    <a class="goods" href="#products-sec">今月の商品</a>
+  </div>
+</nav>
+
+<script>
+{
+/* =========================================================
+   毎月の更新はここだけ書き換える
+   ========================================================= */
+const DATA = {
+  monthLabel: "12月のテーマ",
+  theme: ["食べ過ぎる時期の", "からだリセット術"],
+  period: { from: ["2026.12.1", "火"], to: ["12.31", "木"] },
+  say: "年末年始、\nつい食べ過ぎ\nますよね！",
+  hours: "10:00〜19:00",
+  talkTitle: "がんばらない、毎日リセット",
+  comment: "忘年会にお正月、つい食べ過ぎてしまう時期ですよね。今月は、無理なく続けられる小さなコツをみなさんと一緒に考えます。",
+  tips: [
+    ["朝", "起きたら白湯を1杯。胃腸をゆっくり起こします"],
+    ["食事", "乳酸菌や食物繊維を、いつもの食事にプラス"],
+    ["移動", "ひと駅歩く・階段を使うで、こまめに体を動かす"]
+  ],
+  products: [
+    { name: "乳酸菌飲料（商品名）", note: "朝の習慣にひと口", icon: "bottle", url: "#", tag: "番組で紹介！" },
+    { name: "整腸剤（商品名）", note: "食べ過ぎが続くときに", icon: "box", url: "#" },
+    { name: "着圧ソックス（商品名）", note: "歩く日のおともに", icon: "sock", url: "#" },
+    { name: "白湯用ボトル（商品名）", note: "温かいまま持ち歩ける", icon: "cup", url: "#" }
+  ],
+  songPeriod: "12月1日〜12月31日",
+  songs: [
+    ["曲名が入ります", "アーティスト名"],
+    ["曲名が入ります", "アーティスト名"],
+    ["曲名が入ります", "アーティスト名"],
+    ["曲名が入ります", "アーティスト名"]
+  ],
+  next: { date: "1月5日更新予定", theme: "次回のテーマが入ります", text: "お楽しみに！" }
+};
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const ICONS = {
+  bottle: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M26 8h12v8l4 6v32a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V22l4-6z" fill="#fff"/><path d="M22 32h20v12H22z" fill="currentColor" opacity=".35"/></svg>',
+  box: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 20l20-8 20 8v28l-20 8-20-8z" fill="#fff"/><path d="M12 20l20 8 20-8M32 28v28"/></svg>',
+  sock: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M24 8h16v28l6 6a8 8 0 0 1-11 11L22 41a6 6 0 0 1-2-4V8z" fill="#fff"/><path d="M24 8h16v8H24z" fill="currentColor" opacity=".35"/></svg>',
+  cup: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="20" y="14" width="24" height="42" rx="6" fill="#fff"/><rect x="24" y="8" width="16" height="6" rx="2" fill="currentColor" opacity=".35"/></svg>'
+};
+const NOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+
+$("#monthLabel").textContent = DATA.monthLabel;
+$("#themeA").textContent = DATA.theme[0];
+$("#themeB").textContent = DATA.theme[1];
+const pr = $("#period");
+const day = d => el("i", null, "(" + d + ")");
+pr.append(DATA.period.from[0], day(DATA.period.from[1]), el("span", null, "▶"), DATA.period.to[0], day(DATA.period.to[1]));
+DATA.say.split("\n").forEach((t, i) => { if (i) $("#say").append(document.createElement("br")); $("#say").append(t); });
+$("#hours").textContent = DATA.hours;
+$("#talkTitle").textContent = DATA.talkTitle;
+$("#comment").textContent = DATA.comment;
+DATA.tips.forEach(([k, t]) => { const li = el("li"); li.append(el("span", null, k), el("div", null, t)); $("#tips").append(li); });
+DATA.products.forEach(p => {
+  const card = el("div", "prod");
+  if (p.tag) card.append(el("span", "tag", p.tag));
+  const ph = el("div", "ph"); ph.innerHTML = ICONS[p.icon] || ICONS.box;
+  const tx = el("div"); tx.append(el("b", null, p.name), el("small", null, p.note));
+  if (p.url){ const a = el("a", null, "商品を見る"); a.href = p.url; tx.append(a); }
+  card.append(ph, tx); $("#products").append(card);
+});
+$("#songPeriod").textContent = DATA.songPeriod;
+DATA.songs.forEach(([t, a]) => { const li = el("li"); const ic = el("i"); ic.innerHTML = NOTE; const tx = el("div"); tx.append(el("b", null, t), el("small", null, a)); li.append(ic, tx); $("#songs").append(li); });
+$("#nextDate").textContent = DATA.next.date;
+$("#nextTheme").textContent = DATA.next.theme;
+$("#nextText").textContent = DATA.next.text;
+}
+</script>
+</body>
+</html>
