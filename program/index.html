@@ -11,7 +11,7 @@
      丸ラベルと色ベタ見出しバーの2種／星形バッジ／季節のフジちゃん／画面下に2ボタン固定。書体はスマホ標準 */
   :root{
     color-scheme:light;
-    --ground:#0C2349; --ground-d:#0A1830; --band2:#123A66; --band2-d:#0B2A4D;
+    --ground:#082249; --ground-d:#0A1830; --band2:#123A66; --band2-d:#0B2A4D;
     --dot:rgba(120,190,210,.16);
     --teal:#4ED6E6; --teal-d:#2A9BAA; --teal-ink:#0A1830; --teal-text:#178E9E;
     --gold:#F2C15A; --gold-d:#B8892C;
@@ -30,7 +30,7 @@
   .snow svg{width:100%;height:100%}
 
   /* ---- FV ---- */
-  .hero{position:relative;padding:14px 16px 0;text-align:center;color:#fff}
+  .hero{position:relative;padding:0 16px;text-align:center;color:#fff}
   .fv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
   .hero > *:not(.fv-bg):not(.snow){position:relative}
   .logo{display:inline-block;background:#fff;border-radius:16px;padding:6px 14px 4px;box-shadow:0 4px 0 var(--ground-d)}
@@ -53,6 +53,17 @@
   .box .name{left:60%;bottom:3%}
   .box .say{left:4%;top:9%;width:36%;border:2px solid var(--ink);box-shadow:none;font-size:clamp(11px,3.1vw,12px)}
   .box .fuji{right:-6%;bottom:2%;width:27%}
+  /* FV（1枚絵の上に重ねる位置は、画像1024×1536での実測値の%） */
+  .fv{position:relative;margin:0 -16px;aspect-ratio:1024/1536;container-type:inline-size}
+  .fv .bg{position:absolute;inset:0;width:100%;height:100%}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fv-logo{position:absolute;left:14.2%;top:2.5%;width:71.3%;height:11.4%;display:grid;place-items:center}
+  .fv-logo img{height:15cqw;width:auto;max-width:90%}
+  .fv-say{position:absolute;left:3.5%;top:53.5%;width:38.5%;height:12.5%;display:grid;place-items:center;text-align:center;color:var(--ink);font-weight:900;font-size:4.6cqw;line-height:1.45}
+  .fv-ishi{position:absolute;left:52%;top:52.4%;width:34%;aspect-ratio:170/226;border-radius:999px 999px 14px 14px;overflow:hidden;border:4px solid #fff;background:#d9dde0}
+  .fv-ishi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .fv-name{position:absolute;left:69%;top:81.5%;transform:translateX(-50%);background:var(--teal-d);color:#fff;font-weight:800;font-size:3.3cqw;border-radius:999px;padding:.4em 1.1em;white-space:nowrap}
+  .fv-fuji{position:absolute;left:36%;top:69.5%;width:15%}
   .stage{position:relative;margin:12px auto 0;width:min(100%,330px);height:236px}
   .ishi{position:absolute;left:57%;bottom:0;transform:translateX(-50%);width:170px;height:226px;border-radius:85px 85px 18px 18px;overflow:hidden;border:5px solid #fff;background:#d9dde0;box-shadow:0 6px 0 var(--ground-d)}
   .ishi img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
@@ -160,18 +171,15 @@
 
   <div class="band first">
     <header class="hero">
-      <div class="logo"><img src="assets/logo-crop.svg" width="1040" height="495" alt="FUJI Wellness Channel"></div>
-      <p class="kicker"><span id="monthLabel"></span></p>
-      <h1 class="theme"><span id="themeA"></span><em id="themeB"></em></h1>
-      <div class="period"><small>放送期間</small><b id="period"></b></div>
-      <div class="scene">
-        <img class="bg" src="assets/fv-scene.jpg" width="1024" height="1156" alt="">
-        <div class="box">
-          <div class="say" id="say"></div>
-          <div class="ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
-          <span class="name">パーソナリティ 石川さん</span>
-          <img class="fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
-        </div>
+      <!-- FVは1枚絵（題字・期間込み）。ロゴ・吹き出し・石川さんだけ重ねる。文字は読み上げ用に非表示で持つ -->
+      <div class="fv">
+        <img class="bg" src="assets/fv-full.jpg" width="1024" height="1536" alt="">
+        <h1 class="vh"><span id="monthLabel"></span> <span id="themeA"></span><span id="themeB"></span> 放送期間 <span id="period"></span></h1>
+        <div class="fv-logo"><img src="assets/logo-crop.svg" width="1040" height="495" alt="FUJI Wellness Channel"></div>
+        <p class="fv-say" id="say"></p>
+        <div class="fv-ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
+        <span class="fv-name">パーソナリティ 石川さん</span>
+        <img class="fv-fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
       </div>
     </header>
 
