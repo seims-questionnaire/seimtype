@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>番組へのご意見・感想｜FUJI Wellness Channel</title>
+<style>
+  /* 番組LP（program/）と同じ配色。送信先は下の CONFIG のGoogleフォーム */
+  :root{
+    color-scheme:light;
+    --ground:#082249; --ground-d:#0A1830; --dot:rgba(120,190,210,.16);
+    --teal:#4ED6E6; --teal-d:#2A9BAA; --teal-ink:#0A1830; --teal-text:#178E9E;
+    --gold:#F2C15A; --gold-d:#B8892C;
+    --panel:#FBF8F1; --soft:#EEF4F7; --line:#DCE3EA; --ink:#13284A; --muted:#5B6B82; --err:#C2410C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{background:var(--ground-d)}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,p{word-break:auto-phrase}
+  [hidden]{display:none!important}
+  .page{max-width:430px;margin:0 auto;min-height:100vh;background-color:var(--ground);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:18px 18px;padding:20px 12px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px}
+  .top img.logo{height:38px;width:auto}
+  .top a{color:#fff;font-size:12px;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .panel{margin-top:18px;background:var(--panel);border-radius:14px;padding:22px 18px 20px;box-shadow:0 4px 0 var(--ground-d)}
+  h1{font-size:21px;font-weight:900;line-height:1.45}
+  .lead{margin-top:6px;font-size:14px}
+  label{display:block;margin-top:18px;font-size:13px;font-weight:900}
+  textarea{display:block;width:100%;margin-top:6px;min-height:170px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:12px;font:inherit;font-size:16px;line-height:1.7;color:var(--ink);resize:vertical}
+  textarea:focus{outline:none;border-color:var(--teal-d)}
+  .count{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+  .count.over{color:var(--err);font-weight:800}
+  .err{display:block;color:var(--err);font-size:12px;font-weight:800;margin-top:4px}
+  .note{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;color:var(--muted)}
+  button{display:block;width:100%;margin-top:18px;border:0;border-radius:999px;background:var(--gold);color:var(--ground-d);font:inherit;font-size:16px;font-weight:900;padding:13px;box-shadow:0 4px 0 var(--gold-d);cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  button:focus-visible,.top a:focus-visible,.back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .done{text-align:center}
+  .done img{width:120px;margin:0 auto 8px}
+  .done p{margin-top:8px;font-size:14px}
+  .back{display:inline-block;margin-top:18px;background:var(--teal);color:var(--teal-ink);font-weight:900;font-size:15px;border-radius:999px;padding:11px 26px;text-decoration:none;box-shadow:0 4px 0 var(--teal-d)}
+  footer{margin-top:26px;text-align:center;color:#fff;opacity:.8;font-size:11px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <img class="logo" src="../assets/logo-crop.svg" alt="FUJI Wellness Channel">
+    <a href="../" id="topBack">番組ページへ</a>
+  </div>
+
+  <section class="panel" id="formView">
+    <h1>番組へのご意見・感想</h1>
+    <p class="lead">聴いてみた感想や、取り上げてほしい話題をお寄せください。</p>
+    <form id="f" novalidate>
+      <label for="msg">ご意見・感想（500字まで）</label>
+      <textarea id="msg" maxlength="600" placeholder="例：買い物中に楽しく聴いています。花粉の季節の過ごし方も取り上げてほしいです。"></textarea>
+      <div class="count" id="count">0 / 500</div>
+      <span class="err" id="errMsg" hidden></span>
+      <p class="note">お名前や連絡先などの個人情報は取得しません。いただいた内容は、今後の番組づくりの参考にさせていただきます。個別のお返事はしておりません。</p>
+      <button type="submit" id="send">送信する</button>
+    </form>
+  </section>
+
+  <section class="panel done" id="doneView" hidden>
+    <img src="../assets/fujichan-18.png" width="834" height="834" alt="">
+    <h1>ありがとうございました</h1>
+    <p>いただいたご意見・感想は、番組づくりの参考にさせていただきます。</p>
+    <a class="back" href="../">番組ページへ戻る</a>
+  </section>
+
+  <footer>FUJI Wellness Channel｜富士薬品ドラッグストアグループ</footer>
+</div>
+
+<script>
+{
+/* 送信先：Googleフォーム「FUJI Wellness Channel 番組へのご意見・感想」（kensuke.h のドライブ） */
+const CONFIG = {
+  FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSdlERe5dbmjY_ngnEFGD66amXWHKU-TXkeSUbvRdgTm8dK2uw/formResponse",
+  ENTRY: { month: "entry.278386675", source: "entry.956954832", msg: "entry.1817194359" },
+  MAX: 500,
+  GA_ID: "G-CTPV3LLD0Q"
+};
+
+const $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+const src = q.get("src") || "lp";
+const month = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+const TRACK_ON = CONFIG.GA_ID && src !== "test";
+if (TRACK_ON) {
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.GA_ID; document.head.append(s);
+  gtag("js", new Date()); gtag("config", CONFIG.GA_ID, { send_page_view: false });
+}
+const track = (name, p = {}) => { const x = Object.assign({ lp_month: month, entry_source: src }, p); if (TRACK_ON) gtag("event", name, Object.assign({ transport_type: "beacon" }, x)); else console.log("[track]", name, x); };
+track("fb_view");
+
+const msg = $("#msg"), count = $("#count"), err = $("#errMsg"), send = $("#send");
+const len = () => [...msg.value.trim()].length;
+msg.addEventListener("input", () => {
+  const n = len(); count.textContent = `${n} / ${CONFIG.MAX}`; count.classList.toggle("over", n > CONFIG.MAX);
+  if (n) err.hidden = true;
+});
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const n = len();
+  if (!n) { err.textContent = "ご意見・感想を入力してください。"; err.hidden = false; msg.focus(); return; }
+  if (n > CONFIG.MAX) { err.textContent = `${CONFIG.MAX}字以内でお願いします。`; err.hidden = false; msg.focus(); return; }
+  send.disabled = true; send.textContent = "送信しています…";
+  const body = new URLSearchParams();
+  body.append(CONFIG.ENTRY.month, month);
+  body.append(CONFIG.ENTRY.source, src);
+  body.append(CONFIG.ENTRY.msg, msg.value.trim());
+  try {
+    /* no-cors のため成否は読めない（投げっぱなし） */
+    await fetch(CONFIG.FORM_ACTION, { method: "POST", mode: "no-cors", body });
+  } catch (_) {}
+  track("fb_submit");
+  $("#formView").hidden = true; $("#doneView").hidden = false; window.scrollTo(0, 0);
+});
+}
+</script>
+</body>
+</html>
