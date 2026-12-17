@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <title>FUJI Wellness Channel</title>
 <style>
-  /* 番組LP v2（12/14 先方修正依頼の反映版）。
+  /* 番組LP v7（＝v2のデザインのまま、12/14修正依頼と12/8 LINEの未対応分を反映。12/17）。
+     背景を季節感なし版に／番組紹介とプロフィールを原稿・入稿シートの記載から／原稿にない記載を削除
+     以下 v2 のメモ：
      毎月の更新は末尾の DATA だけ。テーマ欄なし／石川さんプロフィール／商品ごとのクリック計測／楽曲は日付で自動切替／
      コーナーがない月は「ご意見・感想」窓口だけ表示 */
   :root{
@@ -102,6 +104,10 @@
   .prod .ph{aspect-ratio:1/1;background:var(--soft);border-radius:8px;display:grid;place-items:center;color:var(--teal-text);overflow:hidden}
   .prod .ph svg{width:52%;height:auto}
   .prod .ph img{width:100%;height:100%;object-fit:contain}
+  .prod .ph.wide{grid-column:1/-1;aspect-ratio:auto;background:#fff}
+  .prod .ph.wide img{height:auto}
+  .prod.wide{grid-template-columns:1fr;row-gap:10px}
+  .prod.wide a{margin-top:8px}
   .prod b{display:block;font-size:16px;font-weight:900;line-height:1.4}
   .prod small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .prod a{margin-top:8px;display:inline-block;background:var(--ground);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 14px;text-decoration:none}
@@ -127,6 +133,28 @@
   .corner .topic{text-align:center;font-size:13px;font-weight:800;color:var(--teal-text)}
   .corner p.txt{margin-top:6px;font-size:14px}
   .btn{display:block;margin-top:14px;text-align:center;background:var(--gold);color:var(--ground-d);font-weight:900;font-size:16px;border-radius:999px;padding:12px;text-decoration:none;box-shadow:0 4px 0 var(--gold-d)}
+  .results{margin-top:12px;display:grid;gap:10px}
+  .results div{background:var(--soft);border-radius:10px;padding:10px 12px}
+  .results h4{font-size:13px;font-weight:900;color:var(--teal-text);margin-bottom:4px}
+  .results ul{list-style:none;display:grid;gap:4px}
+  .results li{position:relative;padding-left:1.1em;font-size:13px;line-height:1.6}
+  .results li::before{content:"";position:absolute;left:0;top:.6em;width:.5em;height:.5em;border-radius:50%;background:var(--gold)}
+  .corner .summary{margin-top:10px;font-size:13px;line-height:1.7}
+  .corner .summary:empty{display:none}
+  .more{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+  .more h4{font-size:15px;font-weight:900;text-align:center}
+  .more .more-lead{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
+  .more ul{list-style:none;margin-top:8px}
+  .more li{font-size:13px;line-height:1.65;padding:8px 2px;border-bottom:1px solid var(--line)}
+  .more li:last-child{border-bottom:0}
+  .more li::before{content:"“";color:var(--gold-d);font-weight:900;margin-right:2px}
+  .more li::after{content:"”";color:var(--gold-d);font-weight:900;margin-left:2px}
+  .preview-bar{position:sticky;top:0;z-index:50;background:var(--gold);color:var(--ground-d);font-size:12px;font-weight:900;text-align:center;padding:8px 10px}
+  .notice{margin:22px 12px 0;background:#fff;border-radius:12px;padding:14px 16px;border-left:6px solid var(--gold)}
+  .notice small{font-size:11px;font-weight:900;color:var(--teal-text)}
+  .notice h3{font-size:15px;font-weight:900;line-height:1.45;margin-top:2px}
+  .notice .when{font-size:12px;font-weight:800;color:var(--teal-text);margin-top:2px}
+  .notice p{font-size:13px;line-height:1.7;margin-top:4px}
   .fb{margin:22px 12px 0;background:#fff;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
   .fb h3{font-size:15px;font-weight:900;line-height:1.4}
   .fb p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
@@ -159,18 +187,18 @@
   <div class="band first">
     <header class="hero">
       <div class="fv">
-        <img class="bg" id="fvBg" src="assets/fv-base-v2.jpg" width="1024" height="1126" alt="">
+        <img class="bg" id="fvBg" src="assets/fv-base-allseason.jpg" width="1024" height="1126" alt="">
         <h1 class="vh">FUJI Wellness Channel 放送期間 <span id="periodText"></span></h1>
         <div class="fv-logo"><img src="assets/logo-crop.svg" width="1040" height="495" alt="FUJI Wellness Channel"></div>
         <p class="fv-period" id="period" aria-hidden="true"></p>
         <p class="fv-say" id="say"></p>
-        <div class="fv-ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="パーソナリティの石川さん"></div>
-        <span class="fv-name">パーソナリティ 石川さん</span>
+        <div class="fv-ishi"><img src="assets/ishikawa.jpg" width="452" height="678" alt="ナビゲーターの石川舜一郎さん"></div>
+        <span class="fv-name">ナビゲーター 石川舜一郎</span>
         <img class="fv-fuji" src="assets/fujichan-13.png" width="834" height="834" alt="">
       </div>
     </header>
 
-    <div class="time"><b>毎日<br>放送中</b><div><strong id="hours"></strong><small id="stores"></small></div></div>
+    <div class="time"><b>店内で<br>放送中</b><div><strong id="hours"></strong><small id="stores"></small></div></div>
 
     <section class="panel">
       <span class="label">番組紹介</span>
@@ -179,7 +207,7 @@
     </section>
 
     <section class="panel">
-      <span class="label">パーソナリティ</span>
+      <span class="label">ナビゲーター</span>
       <div class="prof-head">
         <div class="ph"><img id="hostPhoto" src="assets/ishikawa.jpg" width="452" height="678" alt=""></div>
         <div><small id="hostRole"></small><h2 id="hostName"></h2><span class="kana" id="hostKana"></span></div>
@@ -215,7 +243,7 @@
   </div>
 
   <div class="band">
-    <section class="panel music">
+    <section class="panel music" id="music">
       <span class="label">放送中の楽曲</span>
       <img class="duo" src="assets/fujichan-19.png" width="1528" height="1112" alt="">
       <p class="songperiod" id="songPeriod"></p>
@@ -224,13 +252,23 @@
     </section>
 
     <section class="panel corner" id="corner">
-      <span class="label">実施中のコーナー</span>
+      <span class="label" id="cornerLabel">実施中のコーナー</span>
       <div class="corner-art"><img id="cornerImg" src="" alt=""></div>
       <h3 id="cornerTitle"></h3>
       <p class="topic" id="cornerTopic"></p>
       <p class="txt" id="cornerText"></p>
+      <div class="results" id="cornerResults"></div>
+      <p class="summary" id="cornerSummary"></p>
+      <div class="more" id="cornerMore"><h4 id="cornerMoreTitle"></h4><p class="more-lead" id="cornerMoreLead"></p><ul id="cornerMoreList"></ul></div>
       <a class="btn" id="cornerBtn" href="#" data-track="corner"></a>
     </section>
+
+    <div class="notice" id="notice">
+      <small>お知らせ</small>
+      <h3 id="noticeTitle"></h3>
+      <p class="when" id="noticeWhen"></p>
+      <p id="noticeText"></p>
+    </div>
 
     <div class="fb" id="feedback">
       <div><h3 id="fbTitle"></h3><p id="fbText"></p></div>
@@ -261,95 +299,152 @@
 /* =========================================================
    毎月の更新はここだけ書き換える（HTML・CSSは触らない）
    ========================================================= */
-const DATA = {
-  month: "2026-12",                              // 計測用の月（GA4の lp_month）
-  fvImage: "assets/fv-base-v2.jpg",              // FV背景。季節で替える場合だけ差し替え
-  period: { from: ["2026.12.1", "火"], to: ["12.31", "木"] },
-  say: "年末年始、\nつい食べ過ぎ\nますよね！",       // FVの吹き出し（3行まで）
-  hours: "10:00〜19:00",
+/* 月ごとの中身。from の日付（日本時間0時）になると自動で切り替わる。
+   翌月分は20日ごろに末尾へ追加 → 確認用URL program/next/ で先方確認 → 1日0時に自動で公開。
+   古い月は残っていても表示されない（気になれば消してよい） */
+const MONTHS = [
+{ from: "2027-01-01", data: {
+  month: "2027-01",                              // 計測用の月（GA4の lp_month）
+  fvImage: "assets/fv-base-allseason.jpg",       // FV背景（季節感なし。毎月そのまま使う）
+  period: { from: ["2027.1.1", "金"], to: ["1.31", "日"] },
+  say: "お正月太り、\nいっしょに\nリセット！",       // FVの吹き出し（3行まで）
+  hours: "毎時30分から約10分",
 
-  // 番組紹介（正式な文章は先方から後日共有）
-  about: "富士薬品ドラッグストアグループの店内で流れているラジオ番組です。毎月、<strong class=\"hl\">からだをいたわるコツ</strong>や<strong class=\"hl\">おすすめの商品</strong>をお届けします。",
-  facts: [["毎日", "店内で放送"], ["商品", "番組で紹介"], ["楽曲", "月2回入れ替え"]],
+  // 番組紹介（原稿のオープニングと入稿シートの番組構成から。正式な文章を先方からもらったら差し替え）
+  about: "みなさんの健やかな日々を耳からサポートする、約10分の店内放送番組です。お買い物中のみなさんの毎日に寄り添い、<strong class=\"hl\">健やかな日々のヒント</strong>や<strong class=\"hl\">今おすすめの商品</strong>をご紹介します。",
+  facts: [["毎時30分", "から放送"], ["約10分", "の番組"], ["毎月1日", "に内容を更新"]],
 
-  // パーソナリティ（先方・石川さんの確認後に差し替え）
+  // ナビゲーター（プロフィールは先方・石川さんの確認後に差し替え）
   host: {
-    role: "パーソナリティ",
-    name: "石川さん",
-    kana: "（フルネーム・よみがな）",
-    profile: "プロフィール文が入ります。経歴や番組への思い、リスナーへのひとことなど、100〜150字ほどを想定しています。",
-    items: [["出身", "〇〇県"], ["趣味", "〇〇、〇〇"], ["健康法", "〇〇"]]
+    role: "ナビゲーター",
+    name: "石川 舜一郎",
+    kana: "",                                    // よみがな（空なら非表示）
+    profile: "「FUJI Wellness Channel」のナビゲーター。みなさんの健やかな日々を耳からサポートします。自身もトレーニングを続けていて、外を走ることも。",   // 原稿で石川さんが話している事実だけで作成。先方・石川さんの正式プロフィールが届いたら差し替え
+    items: []                                    // 例 [["出身", "〇〇県"], ["趣味", "〇〇"]]（空なら非表示）
   },
 
   // 今月のトーク（source は「オープニングトークより」か「石川さんより」）
   talk: {
-    title: "がんばらない、毎日リセット",
+    title: "新年は、大きな筋肉からリセット",
     source: "オープニングトークより",
-    body: "忘年会にお正月、つい食べ過ぎてしまう時期ですよね。今月は、無理なく続けられる小さなコツをみなさんと一緒に考えます。",
-    pointsTitle: "番組で話したポイント",        // 不要な月は points を [] に
+    body: "おせちやお餅でつい食べ過ぎた年末年始。『お正月太り』や体が重い不調は、糖質のとり過ぎでビタミンB1が不足し、代謝がにぶることも一因かもしれません。寒さで動かない時間が長いと、筋力も基礎代謝も下がりがち。今月は皆さんと一緒に、楽しみながらリセットしていきます。",
+    pointsTitle: "石川さんが新年に意識していること",   // 不要な月は points を [] に
     points: [
-      "起きたら白湯を1杯。胃腸をゆっくり起こす",
-      "乳酸菌や食物繊維を、いつもの食事にプラス",
-      "ひと駅歩く・階段を使うで、こまめに体を動かす"
+      "大きな筋肉を動かす",
+      "お買い物中は、少し大股で歩く",
+      "階段では、お尻の筋肉を意識して上る"
     ]
   },
 
   // 紹介商品：id は計測用（英数字・月内で重複なし）。intro＝番組での紹介のされ方をひとこと。image があれば写真、なければ icon
   products: [
-    { id: "p1", name: "乳酸菌飲料（商品名）", note: "内容量・価格など", intro: "朝の習慣の話題で紹介。毎日続けやすいサイズが推し（例）", image: "", icon: "bottle", url: "#" },
-    { id: "p2", name: "整腸剤（商品名）", note: "内容量・価格など", intro: "食べ過ぎが続く時期の備えとして紹介（例）", image: "", icon: "box", url: "#" },
-    { id: "p3", name: "着圧ソックス（商品名）", note: "サイズ・価格など", intro: "歩く日のおともとして、はき心地を紹介（例）", image: "", icon: "sock", url: "#" },
-    { id: "p4", name: "白湯用ボトル（商品名）", note: "容量・価格など", intro: "白湯を持ち歩く工夫として紹介（例）", image: "", icon: "cup", url: "#" }
+    { id: "zavas", name: "明治 ザバスシリーズ", note: "プロテイン売場", intro: "食事制限だけだと筋肉まで落ちがち。たんぱく質を手軽に補えるプロテインとして紹介。ドリンクタイプなら運動後にも", image: "assets/product-zavas.jpg", icon: "shaker", url: "https://www.meiji.co.jp/sports/savas/" }
   ],
   productsNote: "※取り扱いは店舗により異なります。",
 
-  // 楽曲：基本2曲。from の日付になったら自動で切り替わる（16日に差し替え）
-  songs: [
-    { from: "2026-12-01", label: "12月1日〜15日", list: [["曲名が入ります", "アーティスト名"], ["曲名が入ります", "アーティスト名"]] },
-    { from: "2026-12-16", label: "12月16日〜31日", list: [["曲名が入ります", "アーティスト名"], ["曲名が入ります", "アーティスト名"]] }
-  ],
+  // 楽曲：基本2曲。from の日付になったら自動で切り替わる。楽曲がない月は songs: [] （欄ごと消える）
+  songs: [],
 
-  // コーナー：ない月は corner: null（欄ごと消え、下のボタンは「ご意見・感想」になる）
+  // コーナー：ない月は corner: null。募集ボタンがない月は url を空に（下のボタンは「ご意見・感想」になる）
   corner: {
+    label: "コーナー結果発表",
     title: "みんなの裏技シェア！",
     topic: "お題：食べ過ぎる時期の速攻リセット術",
-    text: "あなたの工夫をアンケートで教えてください。届いたアイデアはFUJI Wellness Channel内で紹介します。",
+    text: "たくさんのリセットの知恵をお寄せいただき、ありがとうございました。番組で紹介した声の一部です。",
     image: "assets/corner.webp", imageAlt: "体重計に乗って驚いている人のイラスト",
-    url: "../lifehack/?src=lp", button: "アンケートに回答する", cta: "裏技を投稿する"
+    results: [
+      { head: "体を動かす", items: [
+        "買うものを決めて、いつもより遠いスーパーへ歩いて買い物に行く",
+        "テレビを観ながらエアー縄跳び",
+        "テレビではなくラジオを付けて、家事をしながら手足を動かす"
+      ] },
+      { head: "食事・ケア", items: [
+        "ヨーグルトやオリゴ糖で腸活",
+        "整腸剤を味方につけて駅まで歩く",
+        "食べ過ぎそうな時は、事前にこんにゃくを食べる"
+      ] },
+      { head: "リフレッシュ", items: [
+        "犬と一緒に長めのお散歩。季節を感じながら歩く",
+        "子どもたちと羽根つきや竹馬で遊ぶ"
+      ] }
+    ],
+    summary: "まとめると「食事に気を付ける」「運動をする」「リフレッシュする」の3つ。日常の延長でできる“ながらリセット”が、食べ過ぎる季節を無理なく乗り切る秘訣です。",
+    // 番組で紹介しきれなかった投稿（同意文の範囲で一部編集して掲載）。ない月は more: null
+    more: {
+      title: "みなさんの裏技",
+      lead: "番組で紹介しきれなかった投稿から",
+      list: [
+        "歯磨きしながらスクワット",
+        "家でテレビを見ながら、その場でもも上げ10分。“ながら”がポイント",
+        "お店の駐車場では、入口から遠いところに停めて歩く",
+        "間食したくなったら歯を磨く。口の中がスッキリして、食べたい気持ちがなくなります",
+        "もう少し食べたいなと思ったら、5分待ってみる。…もういいかな、になります",
+        "エレベーターを待つ間、その場でジャンプ",
+        "毎日スクワット30回。今年の目標を口にしながらやると、新年からモチベーションUP",
+        "納豆、もずく、サラダを先に食べてからご飯にすると、満腹感UP"
+      ]
+    },
+    url: "", button: "", cta: ""
   },
-  // 常設：番組へのご意見・感想（受付フォームのURLは未定）
+
+  // お知らせ（キャンペーンなど）。ない月は notice: null
+  notice: {
+    title: "楽天ポイント10,000ポイントが当たる！抽選キャンペーン",
+    when: "1月5日（火）〜1月31日（日）",
+    text: "期間中にエントリーのうえ、楽天ポイントカードをご提示いただき、税抜合計500円以上お買い上げいただくと、抽選で100名様に楽天ポイント10,000ポイントをプレゼント。詳しくは店頭販促物をご確認ください。"
+  },
+
+  // 常設：番組へのご意見・感想（program/feedback/ の受付ページへ）
   feedback: {
     title: "番組へのご意見・感想",
     text: "聴いてみた感想や、取り上げてほしい話題をお寄せください。",
-    url: "#", button: "送る", cta: "ご意見・感想を送る"
+    url: "feedback/", button: "送る", cta: "ご意見・感想を送る"
   },
 
-  nextUpdate: "1月5日（月）予定",                  // 空にすると非表示
+  nextUpdate: "2月1日（月）予定",                  // 空にすると非表示
   stores: "富士薬品ドラッグストアグループ各店舗",
-  footNote: "※時刻・文章・商品・楽曲はイメージです"
-};
+  footNote: "※放送時間・放送内容は店舗により異なる場合があります。"
+} }
+];
 
 /* 計測設定：GA4の測定IDを入れると、ページ表示と各クリックがGA4に送られる（空ならブラウザのコンソールに出すだけ） */
 const GA_ID = "G-CTPV3LLD0Q";
 
 /* ===================== ここから下は触らない ===================== */
+const Q = new URLSearchParams(location.search);
+const VIEW_NEXT = Q.get("view") === "next";              // 確認用（program/next/ から来る）
+const TODAY = Q.get("date") || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+let mi = 0; MONTHS.forEach((m, i) => { if (m.from <= TODAY) mi = i; });
+const HAS_NEXT = mi + 1 < MONTHS.length;
+if (VIEW_NEXT && HAS_NEXT) mi += 1;
+const DATA = MONTHS[mi].data;
+const SONG_DAY = VIEW_NEXT && HAS_NEXT ? MONTHS[mi].from : TODAY;
+const TRACK_ON = GA_ID && !VIEW_NEXT;
+if (VIEW_NEXT) {
+  const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m);
+  const bar = document.createElement("div"); bar.className = "preview-bar";
+  const [y, mo, d] = MONTHS[mi].from.split("-").map(Number);
+  bar.textContent = HAS_NEXT ? `確認用｜${mo}月${d}日 0:00に公開される内容です` : "確認用｜翌月分はまだ入っていません（いま公開中の内容を表示）";
+  document.body.prepend(bar);
+}
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const src = new URLSearchParams(location.search).get("src") || "direct";
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
-if (GA_ID) {
+if (TRACK_ON) {
   const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.append(s);
   gtag("js", new Date()); gtag("config", GA_ID, { send_page_view: false });
 }
 const track = (name, params = {}) => {
   const p = Object.assign({ lp_month: DATA.month, entry_source: src }, params);
-  if (GA_ID) gtag("event", name, Object.assign({ transport_type: "beacon" }, p));
+  if (TRACK_ON) gtag("event", name, Object.assign({ transport_type: "beacon" }, p));
   else console.log("[track]", name, p);
 };
 
 const ICONS = {
+  shaker: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M22 18h20l-3 38a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#fff"/><path d="M24 8h16v10H24z" fill="currentColor" opacity=".35"/><path d="M23.5 34h17"/></svg>',
   bottle: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M26 8h12v8l4 6v32a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V22l4-6z" fill="#fff"/><path d="M22 32h20v12H22z" fill="currentColor" opacity=".35"/></svg>',
   box: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 20l20-8 20 8v28l-20 8-20-8z" fill="#fff"/><path d="M12 20l20 8 20-8M32 28v28"/></svg>',
   sock: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M24 8h16v28l6 6a8 8 0 0 1-11 11L22 41a6 6 0 0 1-2-4V8z" fill="#fff"/><path d="M24 8h16v8H24z" fill="currentColor" opacity=".35"/></svg>',
@@ -370,9 +465,10 @@ $("#stores").textContent = DATA.stores + "で放送";
 $("#about").innerHTML = DATA.about;
 DATA.facts.forEach(([b, s]) => { const d = el("div"); d.append(el("b", null, b), el("small", null, s)); $("#facts").append(d); });
 const h = DATA.host;
-$("#hostRole").textContent = h.role; $("#hostName").textContent = h.name; $("#hostKana").textContent = h.kana || "";
+$("#hostRole").textContent = h.role; $("#hostName").textContent = h.name; $("#hostKana").textContent = h.kana || ""; if (!h.kana) $("#hostKana").hidden = true;
 $("#hostPhoto").alt = h.role + "の" + h.name;
-$("#hostProfile").textContent = h.profile;
+$("#hostProfile").textContent = h.profile || ""; if (!h.profile) $("#hostProfile").hidden = true;
+if (!(h.items || []).length) $("#hostItems").hidden = true;
 (h.items || []).forEach(([k, v]) => { const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); $("#hostItems").append(d); });
 
 /* トーク */
@@ -385,7 +481,7 @@ else $("#tipsWrap").hidden = true;
 DATA.products.forEach((p, i) => {
   const card = el("div", "prod");
   const ph = el("div", "ph");
-  if (p.image) { const im = el("img"); im.src = p.image; im.alt = p.name; im.loading = "lazy"; ph.append(im); } else ph.innerHTML = ICONS[p.icon] || ICONS.box;
+  if (p.image) { const im = el("img"); im.alt = p.name; im.onload = () => { if (im.naturalWidth > im.naturalHeight * 1.4) { ph.classList.add("wide"); card.classList.add("wide"); } }; im.src = p.image; ph.append(im); } else ph.innerHTML = ICONS[p.icon] || ICONS.box;
   const tx = el("div"); tx.append(el("b", null, p.name)); if (p.note) tx.append(el("small", null, p.note));
   if (p.url) {
     const a = el("a", null, "商品を見る"); a.href = p.url;
@@ -398,24 +494,35 @@ DATA.products.forEach((p, i) => {
 });
 $("#productsNote").textContent = DATA.productsNote;
 
-/* 楽曲：今日（日本時間）に当たる回を表示。?date=2026-12-20 で確認できる */
-const today = new URLSearchParams(location.search).get("date") || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-let si = 0; DATA.songs.forEach((s, i) => { if (s.from <= today) si = i; });
+/* 楽曲：今日（日本時間）に当たる回を表示。?date=2027-01-20 で確認できる */
+if (!DATA.songs || !DATA.songs.length) $("#music").hidden = true;
+else {
+let si = 0; DATA.songs.forEach((s, i) => { if (s.from <= SONG_DAY) si = i; });
 const cur = DATA.songs[si], nxt = DATA.songs[si + 1];
 $("#songPeriod").textContent = cur.label;
 $("#songNext").textContent = nxt ? `${nxt.label.split("〜")[0]}から曲が変わります` : "";
 cur.list.forEach(([n, a]) => { const li = el("li"); const ic = el("i"); ic.innerHTML = NOTE; const tx = el("div"); tx.append(el("b", null, n), el("small", null, a)); li.append(ic, tx); $("#songs").append(li); });
+}
 
 /* コーナー／ご意見・感想 */
 const c = DATA.corner, f = DATA.feedback;
 if (c) {
   $("#cornerImg").src = c.image; $("#cornerImg").alt = c.imageAlt || "";
   $("#cornerTitle").textContent = c.title; $("#cornerTopic").textContent = c.topic; $("#cornerText").textContent = c.text;
-  $("#cornerBtn").href = c.url; $("#cornerBtn").textContent = c.button;
+  if (c.label) $("#cornerLabel").textContent = c.label;
+  (c.results || []).forEach(r => { const d = el("div"); d.append(el("h4", null, r.head)); const ul = el("ul"); r.items.forEach(x => ul.append(el("li", null, x))); d.append(ul); $("#cornerResults").append(d); });
+  $("#cornerSummary").textContent = c.summary || "";
+  const mv = c.more;
+  if (mv && mv.list && mv.list.length) { $("#cornerMoreTitle").textContent = mv.title; $("#cornerMoreLead").textContent = mv.lead || ""; mv.list.forEach(x => $("#cornerMoreList").append(el("li", null, x))); }
+  else $("#cornerMore").hidden = true;
+  if (c.url) { $("#cornerBtn").href = c.url; $("#cornerBtn").textContent = c.button; } else $("#cornerBtn").hidden = true;
 } else $("#corner").hidden = true;
+const n = DATA.notice;
+if (n) { $("#noticeTitle").textContent = n.title; $("#noticeWhen").textContent = n.when || ""; $("#noticeText").textContent = n.text; } else $("#notice").hidden = true;
 $("#fbTitle").textContent = f.title; $("#fbText").textContent = f.text; $("#fbBtn").href = f.url; $("#fbBtn").textContent = f.button;
-const cta = $("#ctaPost"); cta.href = c ? c.url : f.url; cta.querySelector("span").textContent = c ? c.cta : f.cta;
-cta.dataset.track = c ? "cta_corner" : "cta_feedback";
+const useCorner = c && c.url;
+const cta = $("#ctaPost"); cta.href = useCorner ? c.url : f.url; cta.querySelector("span").textContent = useCorner ? c.cta : f.cta;
+cta.dataset.track = useCorner ? "cta_corner" : "cta_feedback";
 
 /* 次回更新・フッター */
 if (DATA.nextUpdate) $("#nextDate").textContent = DATA.nextUpdate; else $("#next").hidden = true;
